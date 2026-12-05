@@ -1,0 +1,142 @@
+[
+  {
+    "id": "silent",
+    "name": "Silent Generation",
+    "short_name": "Silent",
+    "start_year": 1928,
+    "end_year": 1945,
+    "year_range_label": "1928–1945",
+    "summary": "Shaped by the Great Depression and World War II, this cohort grew up amid economic scarcity and came of age during postwar reconstruction.",
+    "characteristics": [
+      "Often associated with strong civic duty, institutional trust, and practical frugality shaped by early economic uncertainty.",
+      "Broadly valued steady career progression, community involvement, and face-to-face communication.",
+      "Experienced rapid mid-century industrial expansion and laid groundwork for later social and civil rights movements."
+    ],
+    "tech_cultural_developments": [
+      "Golden age of radio broadcasting and the mainstream adoption of household television",
+      "Postwar suburbanization, highway infrastructure, and commercial aviation growth",
+      "Early mainframe computing, transistor electronics, and the rise of rock and roll"
+    ],
+    "accent_color": "#475569"
+  },
+  {
+    "id": "boomers",
+    "name": "Baby Boomers",
+    "short_name": "Boomers",
+    "start_year": 1946,
+    "end_year": 1964,
+    "year_range_label": "1946–1964",
+    "summary": "Born during the post-World War II demographic surge, Baby Boomers came of age during periods of major cultural change and expanding higher education.",
+    "characteristics": [
+      "Often linked with optimism around economic opportunity, homeownership, and long-term career building.",
+      "Broadly witnessed and participated in major shifts in workplace norms, consumer culture, and civic activism.",
+      "Later adopted personal computers and mobile phones as adults, bridging analog and digital eras."
+    ],
+    "tech_cultural_developments": [
+      "The Space Race, Apollo moon landings, and global satellite television broadcasts",
+      "Mass adoption of color television, vinyl records, and suburban shopping culture",
+      "Introduction of early microprocessors, personal computers, and microwave/household appliances"
+    ],
+    "accent_color": "#334155"
+  },
+  {
+    "id": "gen_x",
+    "name": "Generation X",
+    "short_name": "Gen X",
+    "start_year": 1965,
+    "end_year": 1980,
+    "year_range_label": "1965–1980",
+    "summary": "Growing up during a shift toward dual-income households and early home computing, Generation X bridged the analog childhood and the digital workplace.",
+    "characteristics": [
+      "Frequently associated with self-reliance, adaptability, and pragmatic skepticism toward institutions.",
+      "Experienced both analog media (cassette tapes, print, landlines) and the dawn of the commercial internet.",
+      "Often credited with helping pioneer early internet businesses, open-source software, and flexible work expectations."
+    ],
+    "tech_cultural_developments": [
+      "Home video game consoles, Walkmans, cable television, and MTV",
+      "Desktop personal computers, dial-up modems, email, and the World Wide Web",
+      "End of the Cold War, globalization, and rise of independent film and alternative music"
+    ],
+    "accent_color": "#1E3A8A"
+  },
+  {
+    "id": "millennials",
+    "name": "Millennials",
+    "short_name": "Millennials",
+    "start_year": 1981,
+    "end_year": 1996,
+    "year_range_label": "1981–1996",
+    "summary": "Also called Generation Y, Millennials came of age alongside the expansion of the internet, smartphones, and the 2008 global financial crisis.",
+    "characteristics": [
+      "Broadly comfortable with digital collaboration, remote workflows, and online information discovery.",
+      "Often associated with prioritizing purpose-driven work, lifelong learning, and experiential spending.",
+      "Navigated significant economic transitions, including rising higher-education costs and evolving career paths."
+    ],
+    "tech_cultural_developments": [
+      "Broadband internet, search engines, social media platforms, and Web 2.0",
+      "Smartphones, app ecosystems, streaming media, and the sharing/gig economy",
+      "Cloud computing, mobile payments, and early e-commerce transformation"
+    ],
+    "accent_color": "#1D4ED8"
+  },
+  {
+    "id": "gen_z",
+    "name": "Generation Z",
+    "short_name": "Gen Z",
+    "start_year": 1997,
+    "end_year": 2012,
+    "year_range_label": "1997–2012",
+    "summary": "The first generation raised with widespread mobile internet and social platforms from childhood, shaping new norms in communication and digital culture.",
+    "characteristics": [
+      "Often described as mobile-first digital natives who seamlessly navigate visual, short-form, and real-time media.",
+      "Broadly attentive to mental wellbeing, global connectivity, diversity, and environmental sustainability.",
+      "Entered education and the workforce amid rapid technological disruption and remote/hybrid models."
+    ],
+    "tech_cultural_developments": [
+      "Ubiquitous smartphones, high-speed 4G/5G connectivity, and cloud-first education",
+      "Short-form video platforms, creator economies, and real-time collaborative tools",
+      "Rapid rise of generative AI, fintech apps, and digital-first commerce"
+    ],
+    "accent_color": "#2563EB"
+  },
+  {
+    "id": "gen_alpha",
+    "name": "Generation Alpha",
+    "short_name": "Gen Alpha",
+    "start_year": 2013,
+    "end_year": 2024,
+    "year_range_label": "2013–2024",
+    "summary": "Growing up in an era of touchscreens, voice assistants, and interactive learning, Generation Alpha is the first cohort born entirely in the 21st century.",
+    "characteristics": [
+      "Interacting with tablet interfaces, smart speakers, and personalized digital content from early childhood.",
+      "Early schooling heavily influenced by digital classrooms, remote learning tools, and interactive media.",
+      "Growing up in increasingly multicultural households with globalized online communities."
+    ],
+    "tech_cultural_developments": [
+      "Tablets, voice AI assistants, smart home ecosystems, and on-demand streaming",
+      "Gamified learning platforms, immersive 3D/VR environments, and interactive coding tools",
+      "Mainstream integration of AI assistants into everyday education and entertainment"
+    ],
+    "accent_color": "#3B82F6"
+  },
+  {
+    "id": "gen_beta",
+    "name": "Generation Beta",
+    "short_name": "Gen Beta",
+    "start_year": 2025,
+    "end_year": null,
+    "year_range_label": "2025 onwards",
+    "summary": "The newest emerging cohort, born into a world where artificial intelligence, automation, and connected environments are foundational parts of daily life.",
+    "characteristics": [
+      "Expected to grow up with ambient AI, personalized adaptive learning, and seamless physical-digital integration.",
+      "Likely to experience heightened focus on climate adaptation, sustainable energy, and global demographic shifts.",
+      "Long-term cultural and behavioral traits are still unfolding as this generation enters its earliest years."
+    ],
+    "tech_cultural_developments": [
+      "Multimodal generative AI, autonomous systems, and intelligent everyday infrastructure",
+      "Advancements in biotechnology, personalized healthcare, and clean energy transitions",
+      "Spatial computing and next-generation digital communication interfaces"
+    ],
+    "accent_color": "#60A5FA"
+  }
+]

@@ -1,0 +1,128 @@
+@media (max-width: 1024px) {
+  .gf-start-portal-inner,
+  .gf-you-are-here-stage,
+  .gf-gen-portal-grid,
+  .gf-destination-grid {
+    grid-template-columns: 1fr;
+    gap: 1.85rem;
+  }
+
+  .gf-portal-vista {
+    min-height: 120px;
+  }
+
+  .gf-levitate {
+    animation: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .gf-container {
+    padding: 0 1rem;
+  }
+
+  .gf-navbar-inner {
+    flex-wrap: wrap;
+    padding: 0.55rem 0;
+  }
+
+  .gf-nav-links {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 0.2rem;
+    gap: 0.35rem;
+  }
+
+  .gf-nav-link {
+    white-space: nowrap;
+    font-size: 0.82rem;
+    padding: 0.38rem 0.7rem;
+  }
+
+  .gf-start-portal-section {
+    min-height: auto;
+    padding: 1.75rem 0 2.5rem;
+  }
+
+  .gf-start-portal-copy {
+    transform: none !important;
+  }
+
+  .gf-panel-content {
+    padding: 1.15rem;
+  }
+
+  .gf-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Vertical winding route for mobile */
+  .gf-route-spine {
+    left: 20px;
+    transform: none;
+  }
+
+  .gf-waypoint-row.is-left,
+  .gf-waypoint-row.is-right {
+    justify-content: flex-end;
+    padding-left: 52px;
+    margin-bottom: 1.5rem;
+  }
+
+  .gf-waypoint-node {
+    left: 20px;
+    width: 36px;
+    height: 36px;
+    font-size: 0.85rem;
+  }
+
+  .gf-waypoint-tether,
+  .gf-waypoint-row.is-left .gf-waypoint-tether,
+  .gf-waypoint-row.is-right .gf-waypoint-tether {
+    left: 38px;
+    right: auto;
+    width: 14px;
+  }
+
+  .gf-waypoint-panel-wrap {
+    width: 100%;
+  }
+
+  .gf-you-are-here-stage {
+    padding: 1.25rem 1rem;
+  }
+
+  .gf-telemetry-orbit {
+    grid-template-columns: 1fr;
+  }
+
+  .gf-telemetry-node,
+  .gf-telemetry-node.sat-2,
+  .gf-telemetry-node.sat-4,
+  .gf-telemetry-node.sat-6 {
+    border-radius: 16px;
+  }
+
+  .gf-countdown-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+
+  .gf-countdown-block {
+    animation: none;
+  }
+
+  .gf-canvas-box,
+  .gf-canvas-box-cake {
+    height: 300px;
+  }
+
+  .gf-route-chapter {
+    padding: 2.75rem 0;
+  }
+
+  .gf-nebula-glow {
+    width: 300px;
+    height: 300px;
+  }
+}

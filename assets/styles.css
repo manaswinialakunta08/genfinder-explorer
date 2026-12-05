@@ -1,0 +1,346 @@
+/* GenFinder Custom SaaS Design System */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --gf-bg: #FFFFFF;
+    --gf-surface: #F8FAFC;
+    --gf-surface-hover: #F1F5F9;
+    --gf-navy: #0F172A;
+    --gf-navy-mid: #1E3A8A;
+    --gf-blue: #2563EB;
+    --gf-blue-light: #3B82F6;
+    --gf-blue-soft: #EFF6FF;
+    --gf-blue-border: #DBEAFE;
+    --gf-border: #E2E8F0;
+    --gf-text: #0F172A;
+    --gf-text-muted: #475569;
+    --gf-text-subtle: #64748B;
+    --gf-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+    --gf-shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06), 0 1px 4px rgba(15, 23, 42, 0.04);
+    --gf-radius: 14px;
+}
+
+html, body, [class*="css"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--gf-text);
+}
+
+/* Clean white main canvas */
+.stApp {
+    background-color: #FFFFFF;
+}
+
+.main .block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1180px;
+}
+
+/* Sidebar styling */
+section[data-testid="stSidebar"] {
+    background-color: #F8FAFC;
+    border-right: 1px solid #E2E8F0;
+}
+
+section[data-testid="stSidebar"] .block-container {
+    padding-top: 1.5rem;
+}
+
+/* Sidebar radio navigation */
+div[data-testid="stSidebar"] div[role="radiogroup"] {
+    gap: 0.35rem;
+}
+
+div[data-testid="stSidebar"] div[role="radiogroup"] > label {
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 0.55rem 0.85rem;
+    transition: all 0.16s ease;
+    cursor: pointer;
+    font-weight: 500;
+    color: #334155;
+}
+
+div[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {
+    background-color: #EFF6FF;
+    color: #1E3A8A;
+}
+
+div[data-testid="stSidebar"] div[role="radiogroup"] > label[data-checked="true"],
+div[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {
+    background-color: #EFF6FF;
+    border-color: #BFDBFE;
+    color: #1E3A8A;
+    font-weight: 600;
+}
+
+/* Buttons */
+.stButton > button,
+.stFormSubmitButton > button {
+    background-color: #0F172A;
+    color: #FFFFFF;
+    border: 1px solid #0F172A;
+    border-radius: 10px;
+    padding: 0.62rem 1.35rem;
+    font-weight: 600;
+    font-size: 0.94rem;
+    letter-spacing: -0.01em;
+    transition: all 0.18s ease;
+    box-shadow: var(--gf-shadow-sm);
+}
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {
+    background-color: #1E3A8A;
+    border-color: #1E3A8A;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: var(--gf-shadow-md);
+}
+
+.stButton > button:active,
+.stFormSubmitButton > button:active {
+    transform: translateY(0);
+}
+
+/* Cards */
+.gf-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: var(--gf-radius);
+    padding: 1.35rem 1.45rem;
+    box-shadow: var(--gf-shadow-sm);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    height: 100%;
+}
+
+.gf-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--gf-shadow-md);
+    border-color: #BFDBFE;
+}
+
+.gf-card-muted {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: var(--gf-radius);
+    padding: 1.25rem 1.4rem;
+}
+
+.gf-hero {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 2.1rem 2.2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--gf-shadow-sm);
+}
+
+.gf-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background-color: #EFF6FF;
+    color: #1E3A8A;
+    border: 1px solid #BFDBFE;
+    border-radius: 999px;
+    padding: 0.28rem 0.78rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.gf-badge-navy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background-color: #0F172A;
+    color: #FFFFFF;
+    border-radius: 999px;
+    padding: 0.28rem 0.85rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.gf-page-title {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: -0.025em;
+    margin: 0 0 0.3rem 0;
+    line-height: 1.2;
+}
+
+.gf-page-subtitle {
+    font-size: 0.98rem;
+    color: #475569;
+    margin: 0 0 1.4rem 0;
+    line-height: 1.5;
+}
+
+.gf-section-title {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #0F172A;
+    letter-spacing: -0.015em;
+    margin: 0.25rem 0 0.85rem 0;
+}
+
+/* Metric cards */
+.gf-metric-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: var(--gf-radius);
+    padding: 1.15rem 1.25rem;
+    box-shadow: var(--gf-shadow-sm);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    margin-bottom: 0.75rem;
+}
+
+.gf-metric-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--gf-shadow-md);
+    border-color: #93C5FD;
+}
+
+.gf-metric-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.55rem;
+}
+
+.gf-metric-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #64748B;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.gf-metric-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: #EFF6FF;
+    color: #1E3A8A;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.gf-metric-value {
+    font-size: 1.72rem;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+}
+
+.gf-metric-sub {
+    font-size: 0.82rem;
+    color: #64748B;
+    margin-top: 0.35rem;
+}
+
+/* Countdown grid */
+.gf-countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-top: 0.85rem;
+}
+
+.gf-countdown-box {
+    background: #F8FAFC;
+    border: 1px solid #DBEAFE;
+    border-radius: 12px;
+    padding: 1rem 0.75rem;
+    text-align: center;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.gf-countdown-box:hover {
+    background: #EFF6FF;
+    border-color: #93C5FD;
+}
+
+.gf-countdown-num {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #0F172A;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.gf-countdown-unit {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #1E3A8A;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 0.3rem;
+}
+
+/* Birthday celebration banner */
+.gf-birthday-banner {
+    background: #EFF6FF;
+    border: 1.5px solid #3B82F6;
+    border-radius: 16px;
+    padding: 1.5rem 1.65rem;
+    box-shadow: var(--gf-shadow-md);
+}
+
+/* Subtle info callout */
+.gf-callout {
+    background: #F8FAFC;
+    border-left: 3px solid #2563EB;
+    border-top: 1px solid #E2E8F0;
+    border-right: 1px solid #E2E8F0;
+    border-bottom: 1px solid #E2E8F0;
+    border-radius: 0 10px 10px 0;
+    padding: 0.85rem 1.05rem;
+    font-size: 0.88rem;
+    color: #334155;
+    line-height: 1.5;
+}
+
+/* Generation list card */
+.gf-gen-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: var(--gf-radius);
+    padding: 1.35rem 1.5rem;
+    box-shadow: var(--gf-shadow-sm);
+    margin-bottom: 1rem;
+    transition: box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.gf-gen-card:hover {
+    box-shadow: var(--gf-shadow-md);
+    border-color: #BFDBFE;
+}
+
+.gf-gen-card-active {
+    border: 1.5px solid #2563EB;
+    background: #FAFCFF;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .gf-hero {
+        padding: 1.4rem 1.2rem;
+    }
+    .gf-page-title {
+        font-size: 1.45rem;
+    }
+    .gf-countdown-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .gf-metric-value {
+        font-size: 1.42rem;
+    }
+}
