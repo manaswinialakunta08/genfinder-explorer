@@ -1344,3 +1344,674 @@ h4 {
     transition: none !important;
   }
 }
+
+/* =========================================================
+   GenFinder 3D Platform Upgrade — Landing, Universes, Room, Invite & Wishes
+   ========================================================= */
+
+.gf-brand-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.gf-nav-btn {
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.gf-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.gf-sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  background: rgba(15, 23, 56, 0.65);
+  color: #cbd5e1;
+}
+
+.gf-sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #60a5fa;
+}
+
+.gf-sync-badge.is-live {
+  border-color: rgba(52, 211, 153, 0.5);
+  color: #a7f3d0;
+}
+
+.gf-sync-badge.is-live .gf-sync-dot {
+  background: #34d399;
+  box-shadow: 0 0 8px #34d399;
+}
+
+.gf-guest-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.36rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(168, 85, 247, 0.2);
+  border: 1px solid rgba(196, 181, 253, 0.45);
+  color: #e9d5ff;
+}
+
+.gf-nav-cta-btn {
+  padding: 0.44rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 211, 238, 0.5);
+  background: linear-gradient(135deg, #0284c7, #7c3aed);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gf-mobile-menu-btn {
+  display: none;
+  background: rgba(15, 23, 56, 0.75);
+  border: 1px solid rgba(125, 211, 252, 0.3);
+  color: #f8fafc;
+  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.gf-mobile-drawer {
+  display: none;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.75rem 1rem 1rem;
+  background: rgba(6, 10, 28, 0.95);
+  border-top: 1px solid rgba(103, 232, 249, 0.16);
+}
+
+.gf-mobile-nav-item {
+  width: 100%;
+  text-align: left;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gf-mobile-nav-item.is-active {
+  background: rgba(34, 211, 238, 0.16);
+  border-color: rgba(34, 211, 238, 0.4);
+  color: #67e8f9;
+}
+
+/* Landing Page */
+.gf-landing-hero {
+  padding: 3rem 0 3.25rem;
+}
+
+.gf-landing-hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.gf-landing-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.gf-hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.gf-cta-inline {
+  width: auto !important;
+  height: 46px;
+  padding: 0 1.25rem;
+  font-size: 0.94rem;
+}
+
+.gf-hero-theme-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+.gf-hero-pills-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  margin-right: 0.25rem;
+}
+
+.gf-theme-pill-btn {
+  padding: 0.3rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  background: rgba(10, 16, 44, 0.65);
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.gf-theme-pill-btn:hover,
+.gf-theme-pill-btn.is-active {
+  background: rgba(34, 211, 238, 0.18);
+  border-color: #22d3ee;
+  color: #ffffff;
+}
+
+.gf-landing-section {
+  padding: 3rem 0;
+}
+
+.gf-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.gf-feature-title {
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.4rem;
+}
+
+.gf-feature-text {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.gf-themes-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.gf-theme-card.is-previewing {
+  border-color: #22d3ee;
+  box-shadow: var(--gf-shadow-glass), 0 0 28px rgba(34, 211, 238, 0.28);
+}
+
+.gf-theme-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+
+.gf-theme-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  flex-shrink: 0;
+}
+
+.gf-theme-card-title {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 0.35rem;
+}
+
+.gf-theme-card-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.gf-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.gf-step-num {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #67e8f9;
+  margin-bottom: 0.55rem;
+}
+
+.gf-step-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(34, 211, 238, 0.14);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  color: #67e8f9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.8rem;
+}
+
+/* Setup & Inputs */
+.gf-setup-section,
+.gf-universes-section,
+.gf-age-explorer-page {
+  padding: 2.75rem 0 4.5rem;
+}
+
+.gf-setup-identity-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+}
+
+.gf-input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.gf-input-icon {
+  position: absolute;
+  left: 0.85rem;
+  color: #67e8f9;
+  pointer-events: none;
+}
+
+.gf-text-input,
+.gf-textarea {
+  width: 100%;
+  border-radius: var(--gf-radius-sm);
+  border: 1.5px solid rgba(125, 211, 252, 0.28);
+  background: rgba(8, 13, 36, 0.88);
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gf-text-input {
+  height: 46px;
+  padding: 0 0.85rem 0 2.45rem;
+}
+
+.gf-textarea {
+  padding: 0.75rem 0.9rem;
+  resize: vertical;
+}
+
+.gf-text-input:focus,
+.gf-textarea:focus {
+  outline: none;
+  border-color: #22d3ee;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.22);
+}
+
+.gf-upload-btn {
+  height: 46px;
+  border-radius: 12px;
+}
+
+.gf-avatar-preview-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.gf-avatar-preview {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #22d3ee;
+}
+
+.gf-avatar-remove-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  background: rgba(127, 29, 29, 0.55);
+  color: #fecaca;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.gf-theme-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.gf-theme-mini-card {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  background: rgba(9, 14, 38, 0.72);
+  color: #e2e8f0;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.gf-theme-mini-card.is-selected {
+  border-color: #22d3ee;
+  background: rgba(34, 211, 238, 0.15);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.2);
+}
+
+.gf-theme-mini-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.gf-theme-mini-badge {
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+
+.gf-setup-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+/* Universe Preview Stage */
+.gf-universe-canvas {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  background: rgba(6, 10, 28, 0.65);
+}
+
+.gf-universe-preview-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.gf-theme-preview-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  margin-top: 1rem;
+  padding: 0.9rem;
+  border-radius: 14px;
+  background: rgba(7, 11, 30, 0.62);
+  border: 1px solid rgba(125, 211, 252, 0.18);
+}
+
+.gf-spec-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+}
+
+.gf-spec-val {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #f8fafc;
+  text-transform: capitalize;
+}
+
+.gf-color-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Personal Birthday Room */
+.gf-room-page {
+  padding: 2.25rem 0 4.5rem;
+  min-height: calc(100vh - 68px);
+}
+
+.gf-guest-preview-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1.15rem;
+  border-radius: 14px;
+  background: rgba(124, 58, 237, 0.28);
+  border: 1px solid rgba(196, 181, 253, 0.5);
+  color: #ede9fe;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+}
+
+.gf-room-welcome-card {
+  margin-bottom: 1.5rem;
+}
+
+.gf-room-welcome-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.gf-room-identity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.gf-room-avatar {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(103, 232, 249, 0.65);
+  flex-shrink: 0;
+}
+
+.gf-room-avatar-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: #ffffff;
+}
+
+.gf-room-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.45rem;
+}
+
+.gf-room-heading {
+  font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.gf-room-stage-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.4rem;
+  align-items: start;
+}
+
+.gf-customizer-panel {
+  width: 340px;
+}
+
+.gf-celebration-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.gf-celebrate-btn {
+  width: auto !important;
+  height: 42px;
+  padding: 0 1.2rem;
+  font-size: 0.9rem;
+}
+
+.gf-swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.gf-swatch-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.gf-swatch-btn.is-selected {
+  transform: scale(1.16);
+  border-color: #22d3ee;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.65);
+}
+
+/* Invite Panel */
+.gf-invite-url-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: rgba(6, 10, 28, 0.78);
+  border: 1px solid rgba(103, 232, 249, 0.28);
+}
+
+.gf-invite-url-path {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9rem;
+  color: #67e8f9;
+  word-break: break-all;
+}
+
+.gf-invite-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.gf-whatsapp-btn {
+  text-decoration: none;
+  border-color: rgba(52, 211, 153, 0.42);
+  color: #a7f3d0;
+}
+
+/* Wish Wall */
+.gf-wish-section {
+  margin-top: 3rem;
+}
+
+.gf-wish-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.gf-wish-wall-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.gf-wish-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+.gf-wish-bubble-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.gf-wish-author-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fbcfe8;
+  background: rgba(236, 72, 153, 0.16);
+  border: 1px solid rgba(244, 114, 182, 0.35);
+  padding: 0.2rem 0.62rem;
+  border-radius: 999px;
+}
+
+.gf-wish-time {
+  font-size: 0.74rem;
+  color: #94a3b8;
+}
+
+.gf-wish-text {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}

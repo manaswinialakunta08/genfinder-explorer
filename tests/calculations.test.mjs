@@ -27,11 +27,14 @@ assert.equal(getDaysInMonth(2026, 4), 30);
 
 // 2. Invalid & future date validation
 assert.equal(validateBirthInput({ year: '', month: 8, day: 15 }, refNow).valid, false);
-assert.equal(validateBirthInput({ year: 1944, month: 1, day: 1 }, refNow).valid, false);
+assert.equal(validateBirthInput({ year: 1899, month: 1, day: 1 }, refNow).valid, false);
 assert.equal(validateBirthInput({ year: 2026, month: 2, day: 29 }, refNow).valid, false);
 assert.equal(validateBirthInput({ year: 2026, month: 4, day: 31 }, refNow).valid, false);
 assert.equal(validateBirthInput({ year: 2026, month: 12, day: 6 }, refNow).valid, false);
 assert.equal(validateBirthInput({ year: 2027, month: 1, day: 1 }, refNow).valid, false);
+
+// Silent Generation (1945 and earlier)
+assert.equal(detectGeneration(1940).name, 'Silent Generation');
 
 // 3. Test 15 August 2005
 const dobAug2005 = validateBirthInput({ year: 2005, month: 8, day: 15 }, refNow);

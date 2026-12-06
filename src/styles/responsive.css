@@ -126,3 +126,53 @@
     height: 300px;
   }
 }
+
+@media (max-width: 1024px) {
+  .gf-landing-hero-grid,
+  .gf-universe-preview-grid,
+  .gf-room-stage-grid,
+  .gf-wish-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .gf-customizer-panel {
+    width: 100%;
+  }
+
+  .gf-feature-grid,
+  .gf-themes-preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gf-mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .gf-mobile-drawer {
+    display: flex;
+  }
+
+  .gf-navbar .gf-nav-links {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .gf-feature-grid,
+  .gf-themes-preview-grid,
+  .gf-steps-grid,
+  .gf-theme-mini-grid,
+  .gf-setup-actions,
+  .gf-wish-wall-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gf-room-identity {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .gf-sync-badge {
+    display: none;
+  }
+}

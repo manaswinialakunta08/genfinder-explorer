@@ -6,6 +6,24 @@ export const GENERATION_TREND_DISCLAIMER =
 
 export const GENERATIONS = [
   {
+    id: 'silent_generation',
+    name: 'Silent Generation',
+    shortName: 'Silent Gen',
+    rangeLabel: '1945 and earlier (approx. 1928–1945)',
+    startYear: 1900,
+    endYear: 1944,
+    accentHex: '#475569',
+    secondaryHex: '#94A3B8',
+    description:
+      'Growing up during the Great Depression and World War II, the Silent Generation shaped postwar civic life, industry, and cultural foundations.',
+    characteristics: [
+      'Often associated in demographic studies with resilience, civic responsibility, and steady craftsmanship.',
+      'Experienced profound technological evolution from early radio to modern global networks.',
+      'Broadly valued community bonds, institutional reliability, and practical resourcefulness.',
+    ],
+    eraHighlights: ['Golden Age of Radio', 'Postwar Reconstruction', 'Early Television'],
+  },
+  {
     id: 'silent_boundary_1945',
     name: '1945 – Traditionalist / Silent Generation boundary',
     shortName: '1945 Boundary',
@@ -137,11 +155,15 @@ export function detectGeneration(birthDateOrYear) {
   const birthYear =
     birthDateOrYear instanceof Date ? birthDateOrYear.getFullYear() : Number(birthDateOrYear);
 
-  if (!Number.isInteger(birthYear) || birthYear < 1945) {
-    throw new Error('Generation detection supports birth years from 1945 onwards.');
+  if (!Number.isInteger(birthYear) || birthYear < 1900) {
+    throw new Error('Generation detection supports birth years from 1900 onwards.');
   }
 
   if (birthYear === 1945) {
+    return GENERATIONS.find((g) => g.id === 'silent_boundary_1945');
+  }
+
+  if (birthYear < 1945) {
     return GENERATIONS[0];
   }
 

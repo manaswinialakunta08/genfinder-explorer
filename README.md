@@ -1,59 +1,35 @@
-# GenFinder 3D — Interactive 3D Life Journey & Generation Explorer
+# GenFinder 3D — Personalized 3D Birthday Celebration & Life Journey Platform
 
-**GenFinder 3D** is an interactive 3D web application built with **React**, **Vite**, **Three.js**, and **React Three Fiber** that transforms a user's date of birth into a futuristic cosmic route through their life. Instead of a static calculator or flat dashboard, users travel along a glowing curved 3D highway—passing illustrative life-stage checkpoints, a live **`YOU ARE HERE`** telemetry beacon, a connected **Generation Portal**, and a **Final Birthday Destination** featuring an interactive 3D birthday cake and real-time countdown.
+**GenFinder 3D** is an interactive 3D web platform built with **React**, **Vite**, **Three.js**, **React Three Fiber**, **Drei**, and an optional **Node.js + Express + Socket.IO** backend. Users can discover their exact calendar age and generation, travel along a cosmic 3D life journey road, choose from six interactive 3D birthday universes, customize their personal 3D birthday cake room, invite friends via unique links, collect birthday wishes on a floating wish wall, and celebrate together.
 
-> **Privacy First:** All date, age, countdown, and generational calculations execute 100% locally in the browser. Birth dates are never collected, stored, or transmitted.
-
----
-
-## Highlights & Journey Experience
-
-1. **Starting Portal (`#home`)**
-   - Presents the cosmic starting portal (*"Every Life Has a Journey — Let's discover yours."*) with a floating holographic glass input panel.
-   - Separate **Birth Year** (`1945` onwards), **Birth Month** (`January–December`), and **Birth Date** selectors with leap-year awareness, invalid-date rejection, and future-date prevention.
-   - Clicking **Start My Journey** triggers a sequential checkpoint reveal and smoothly flies the 3D camera onto the glowing route.
-
-2. **Winding 3D Cosmic Road & Checkpoints (`#my-journey`)**
-   - Rendered continuously in WebGL via `JourneyWorld3D.jsx` with a curved `CatmullRomCurve3` road ribbon, glowing cyan/violet side rails, animated lane dashes, floating islands, portals, and starfields.
-   - Maps five illustrative life-stage checkpoints directly to calendar years calculated from the submitted birth date:
-     - **Checkpoint 1 — Birth:** Origin date & birth year.
-     - **Checkpoint 2 — Childhood (`0–12 years`):** Calendar years covered with a playful 3D geometric cluster.
-     - **Checkpoint 3 — Teenage Years (`13–19 years`):** Calendar years covered with a glowing dual-ring portal.
-     - **Checkpoint 4 — Adulthood (`20–59 years`):** Calendar years covered with a futuristic 3D gateway.
-     - **Checkpoint 5 — Later Life (`60+ years`):** Marked as a future milestone when applicable.
-
-3. **Current Position — `YOU ARE HERE` (`#you-are-here`)**
-   - Dynamic glowing light pillar and pulsing halo placed along the 3D road according to the user's exact age.
-   - Displays exact calendar age (**Years, Months, Days**) alongside live-updating **Total Completed Years**, **Total Completed Months**, **Total Days Lived**, **Total Hours Lived**, **Total Minutes Lived**, and **Total Seconds Lived** (updating every second).
-
-4. **Connected Generation Portal (`#my-generation`)**
-   - Interactive 3D faceted crystal and counter-rotating orbital rings paired with cohort insights across standard ranges (`1945` Traditionalist / Silent Generation boundary, `1946–1964` Baby Boomers, `1965–1980` Generation X, `1981–1996` Millennials, `1997–2012` Generation Z, `2013–2024` Generation Alpha, `2025+` Generation Beta).
-   - Framed with balanced non-stereotyping context and boundary-source disclaimers.
-
-5. **Final Birthday Destination (`#birthday-countdown`)**
-   - Features an interactive **3D Birthday Cake** (`BirthdayScene3D.jsx`) on a glowing rotating platform with multi-tier frosting, sprinkles, 7 candles with flickering flames, mouse-drag 360° orbit, auto-spin toggle, and **Blow Out / Relight** candle controls.
-   - Live **`DAYS | HOURS | MINUTES | SECONDS`** countdown ticking every second, **`HAPPY BIRTHDAY!`** celebration mode on the user's birthday, and **Edit Birthday**, **Share Journey** (Web Share API + clipboard fallback), and **New Journey** controls.
+> **Privacy & Honesty:** Age and life-journey calculations run 100% locally in the browser. When the optional Express + Socket.IO backend (`npm run server` + `VITE_API_URL`) is not running, the room, wish wall, and invite features operate in a clearly labeled **Local Demo Mode** using `localStorage` and `BroadcastChannel`.
 
 ---
 
-## Calculation Methodology & Edge Cases
+## Core Platform Capabilities
 
-- **Calendar-Accurate Age:** Uses calendar-month anchoring (`addCalendarMonths` + UTC calendar-day differences in `src/utils/ageCalculator.js`) rather than dividing total days by 365, handling 28-, 29-, 30-, and 31-day months and DST transitions accurately.
-- **Midnight Estimation Basis:** Because only the calendar date of birth is entered, hours, minutes, and seconds lived are estimates calculated starting at `00:00:00` local time on the birth date.
-- **February 29 Birthdays:** Non-leap years default the annual birthday countdown to **February 28** while also noting the next true **February 29** leap-day observance (`src/utils/birthdayCountdown.js`).
-- **Accessibility & Performance:** Heavy 3D scenes (`JourneyWorld3D`, `BirthdayScene3D`, `GenerationScene3D`) are code-split with `React.lazy` and `Suspense`, guarded by a WebGL capability check and `ErrorBoundary` (`CanvasFallbackBoundary.jsx`), tuned per viewport tier (Desktop / Tablet / Mobile), and respectful of `prefers-reduced-motion`.
-
----
-
-## Tech Stack
-
-| Layer | Technologies |
-| --- | --- |
-| **UI & Build** | React 19, Vite 7, JavaScript (ES Modules) |
-| **3D Graphics** | Three.js, `@react-three/fiber`, `@react-three/drei` |
-| **Icons & Styling** | `lucide-react`, modular CSS (`global.css`, `responsive.css`) |
-| **Testing** | Node.js `node:assert/strict` test suite (`tests/calculations.test.mjs`) |
-| **Companion Edition** | Python, Streamlit, Pandas, Plotly (`app.py` + root `.py` modules) |
+1. **Landing Page & Interactive Hero Preview**
+   - Hero headline (*"Your Birthday. Your Universe. Your Celebration."*) with live 3D universe previews, **Get Started**, **Explore Your Age**, and **Create Birthday Room** actions, theme previews, and a 3-step overview.
+2. **Birthday Details & User Setup (`UserSetupPage.jsx`)**
+   - Collects **Name**, **Date of Birth** (Birth Year from `1900`, Month, Date with leap-year and future-date validation), **Optional Profile Picture** (local `FileReader` preview), and **Preferred Birthday Theme** (open to everyone with no gender assumptions).
+3. **Six Interactive 3D Birthday Universes (`BirthdayUniverseScene3D.jsx` & `themes.js`)**
+   - **Superhero Universe** — Twilight skyline, red & blue lighting, and original web-inspired geometric arches.
+   - **Dream Garden** — Pastel flower gardens, animated fluttering 3D butterflies, and glowing fairy lights.
+   - **Fantasy Kingdom** — Enchanted 3D castle spires, floating islands, and orbiting golden stars.
+   - **Galaxy World** — Ringed planets, stars, cosmic nebulae, and space-themed celebration lighting.
+   - **Luxury Celebration** — Black and champagne-gold gala stage with metallic pillars and warm spotlights.
+   - **Pastel Paradise** — Soft pastel sky island with floating 3D balloon clusters and cozy arches.
+4. **Personal 3D Birthday Room & Cake Celebration (`BirthdayRoomPage.jsx`, `CustomizableCake3D.jsx`)**
+   - Personalized welcome banner (`"Happy Birthday, {Name}! Welcome to your universe."`).
+   - Host-only room customizer: **Cake Design** (`Classic 3-Tier`, `Royal Crown Tier`, `Cosmic Orbit Ring`, `Modern Sculpted`), **Frosting Color**, **Ribbon Color**, **Decoration Color**, **Number of Candles (`1–12`)**, **Birthday Message**, and **Background Universe**.
+   - Interactive celebration controls: **Celebrate Now** (lights candles + triggers 3D confetti explosion), **Blow Out / Light Candles**, **Cut Cake** (animated slice), **Birthday Music** (Web Audio API chime synthesizer), and **Auto Spin**.
+5. **Invite Links, Guest Access & Wish Wall (`InviteFriendsPanel.jsx`, `BirthdayWishWall.jsx`)**
+   - Unique shareable URLs (`/birthday/<room-id>`), copy-link button, WhatsApp share link, and Web Share API support.
+   - Guest view hides all host customization controls and allows friends/family to submit wishes without registration (with validation, duplicate filtering, and spam rate-limiting).
+6. **Preserved Age Explorer, Generation Portal & 3D Life Journey**
+   - Calendar-accurate age (`Years`, `Months`, `Days`), live elapsed time (`Months`, `Days`, `Hours`, `Minutes`, `Seconds` estimated from midnight), `HAPPY BIRTHDAY!` celebration state, and Feb 29 -> Feb 28 handling.
+   - Generation classification covering **Silent Generation** (`1945` and earlier, preserving the `1945` boundary), **Baby Boomers** (`1946–1964`), **Generation X** (`1965–1980`), **Millennials** (`1981–1996`), **Generation Z** (`1997–2012`), **Generation Alpha** (`2013–2024`), and **Generation Beta** (`2025+`).
+   - Winding 3D cosmic road (`JourneyWorld3D.jsx`) with 5 illustrative checkpoints, **`YOU ARE HERE`** beacon, Generation Portal, and Final Birthday Destination.
 
 ---
 
@@ -61,92 +37,88 @@
 
 ```text
 GenFinder/
-├── index.html                        # Vite entry HTML
-├── package.json                      # Scripts & frontend dependencies
-├── vite.config.js                    # Vite build & manual chunk splitting
-├── public/
-│   └── assets/
-│       └── favicon.svg               # Vector brand mark
+├── index.html
+├── package.json
+├── vite.config.js
+├── server/
+│   ├── index.js                      # Express REST API + Socket.IO real-time room server
+│   └── store.js                      # JSON room persistence, sanitization & public projection
 ├── src/
-│   ├── App.jsx                       # Route orchestration, scroll camera & timer sync
-│   ├── main.jsx                      # React root mount
+│   ├── App.jsx                       # Client-side routing, state & guest access controller
+│   ├── main.jsx
+│   ├── data/
+│   │   └── themes.js                 # 6 Birthday Universe configs & cake presets
+│   ├── services/
+│   │   └── roomService.js            # API/Socket.IO client with Local Demo fallback
 │   ├── components/
-│   │   ├── AgeStatistics.jsx         # "YOU ARE HERE" beacon & live orbital telemetry
-│   │   ├── AnimatedNumber.jsx        # Smooth rAF number counter animation
-│   │   ├── BirthdayCountdown.jsx     # Final destination countdown & celebration UI
-│   │   ├── BirthdayForm.jsx          # 3-field DOB selector & validation
-│   │   ├── BirthdayScene3D.jsx       # Interactive 3D layered cake & candle flames
-│   │   ├── CanvasFallbackBoundary.jsx# WebGL detection, ErrorBoundary & Suspense UI
-│   │   ├── FloatingCard3D.jsx        # Perspective 3D hover tilt & levitation wrapper
-│   │   ├── Footer.jsx                # Application footer
-│   │   ├── GenerationCard.jsx        # Generation Portal readout & disclaimers
-│   │   ├── GenerationScene3D.jsx     # 3D holographic cohort sculpture
-│   │   ├── Hero.jsx                  # Starting Portal landing section
-│   │   ├── JourneyWorld3D.jsx        # Full-viewport 3D cosmic road, portals & camera rig
-│   │   ├── Navbar.jsx                # Section navigation (Home, My Journey, My Generation, Birthday Countdown)
-│   │   └── RouteCheckpoints.jsx      # 5 winding life-stage checkpoints
+│   │   ├── AgeStatistics.jsx
+│   │   ├── AnimatedNumber.jsx
+│   │   ├── BirthdayCountdown.jsx
+│   │   ├── BirthdayForm.jsx
+│   │   ├── BirthdayRoomPage.jsx
+│   │   ├── BirthdayScene3D.jsx
+│   │   ├── BirthdayWishWall.jsx
+│   │   ├── CanvasFallbackBoundary.jsx
+│   │   ├── CustomizableCake3D.jsx
+│   │   ├── FloatingCard3D.jsx
+│   │   ├── Footer.jsx
+│   │   ├── GenerationCard.jsx
+│   │   ├── GenerationScene3D.jsx
+│   │   ├── Hero.jsx
+│   │   ├── InviteFriendsPanel.jsx
+│   │   ├── JourneyWorld3D.jsx
+│   │   ├── LandingPage.jsx
+│   │   ├── Navbar.jsx
+│   │   ├── RouteCheckpoints.jsx
+│   │   ├── UniverseSelectorPage.jsx
+│   │   ├── UserSetupPage.jsx
+│   │   └── themes/
+│   │       └── BirthdayUniverseScene3D.jsx
 │   ├── hooks/
-│   │   └── useSpatialMotion.js       # Viewport tier, reduced-motion & pointer parallax hooks
+│   │   └── useSpatialMotion.js
 │   ├── styles/
-│   │   ├── global.css                # Cosmic theme, glassmorphism & 3D route styles
-│   │   └── responsive.css            # Tablet & vertical mobile route rules
+│   │   ├── global.css
+│   │   └── responsive.css
 │   └── utils/
-│       ├── ageCalculator.js          # DOB validation & calendar-anchored age math
-│       ├── birthdayCountdown.js      # Next birthday countdown & Feb 29 handling
-│       ├── generationDetector.js     # Generation classification (1945 onwards)
-│       └── timeStatistics.js         # Elapsed time, leap days & route checkpoints
-├── tests/
-│   └── calculations.test.mjs         # Unit tests for dates, leap years, countdowns & checkpoints
-├── app.py                            # Companion Streamlit dashboard edition
-├── age_calculator.py                 # Python age logic (Streamlit edition)
-├── birthday_countdown.py             # Python countdown logic (Streamlit edition)
-├── generation_detector.py            # Python generation detector (Streamlit edition)
-├── generation_insights.py            # Python insights helpers (Streamlit edition)
-├── life_statistics.py                # Python life statistics (Streamlit edition)
-├── data/generations.json             # Generational dataset (Streamlit edition)
-├── assets/                           # Streamlit CSS & SVG assets
-└── requirements.txt                  # Python dependencies (Streamlit edition)
+│       ├── ageCalculator.js
+│       ├── birthdayAudio.js
+│       ├── birthdayCountdown.js
+│       ├── generationDetector.js
+│       └── timeStatistics.js
+└── tests/
+    └── calculations.test.mjs
 ```
 
 ---
 
-## Getting Started (GenFinder 3D — React + Vite)
+## Running Locally
 
-### Prerequisites
-
-- **Node.js** `18+` (tested with Node `v24.x`) and **npm**
-
-### Installation & Development
+### Frontend Only (Local Demo Mode)
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite in your browser (typically `http://localhost:5173`).
+### Full-Stack Real-Time Mode (Frontend + Express/Socket.IO Backend)
 
-### Available Scripts
+1. Start the backend server (default port `4000`):
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the Vite development server with hot reload |
-| `npm test` | Run all calculation, validation, leap-year, countdown, and checkpoint unit tests |
-| `npm run build` | Create an optimized production bundle in `dist/` |
-| `npm run preview` | Preview the production `dist/` build locally |
+   ```bash
+   npm run server
+   ```
 
----
+2. Start Vite pointing `VITE_API_URL` to the backend:
 
-## Companion Streamlit Edition (Python)
+   ```bash
+   # PowerShell
+   $env:VITE_API_URL="http://localhost:4000"; npm run dev
+   ```
 
-The repository also includes the standalone Python/Streamlit dashboard edition in the root directory. To run it:
+### Testing & Production Build
 
 ```bash
-pip install -r requirements.txt
-streamlit run app.py
+npm test
+npm run build
+npm run preview
 ```
-
----
-
-## License
-
-This project is intended for educational and personal exploration purposes. All generational boundaries are approximate and presented as broad demographic context rather than statements about any individual.

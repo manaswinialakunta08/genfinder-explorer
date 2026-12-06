@@ -1,56 +1,114 @@
 import React from 'react';
-import { Compass } from 'lucide-react';
+import { Compass, Menu, Sparkles, X } from 'lucide-react';
 
-export default function Navbar({ hasJourney, activeSection, onNavigate }) {
-  const navItems = [
-    { id: 'home', label: 'Home' },
-    { id: 'my-journey', label: 'My Journey', requiresJourney: true },
-    { id: 'my-generation', label: 'My Generation', requiresJourney: true },
-    { id: 'birthday-countdown', label: 'Birthday Countdown', requiresJourney: true },
-  ];
+const HOST_NAV_ITEMS = [
+  { id: 'home', label: 'Home' },
+  { id: 'age', label: 'Discover Your Age' },
+  { id: 'journey', label: 'Life Journey' },
+  { id: 'universes', label: 'Birthday Universes' },
+  { id: 'room', label: 'My Birthday Room' },
+  { id: 'invite', label: 'Invite Friends' },
+];
 
-  const handleNavClick = (e, item) => {
-    e.preventDefault();
-    onNavigate(item.id);
+export default function Navbar({
+  activeView,
+  onNavigate,
+  isGuest = false,
+  hostName = '',
+  syncMode = 'local-demo',
+}) {
+  const [mobileOpen, setMobileOpen] = React.useState(false);
+
+  const handleSelect = (viewId) => {
+    setMobileOpen(false);
+    onNavigate(viewId);
   };
 
   return (
     <header className="gf-navbar">
       <div className="gf-container gf-navbar-inner">
-        <a href="#home" onClick={(e) => handleNavClick(e, { id: 'home' })} className="gf-brand">
+        <button
+          type="button"
+          className="gf-brand gf-brand-btn"
+          onClick={() => handleSelect(isGuest ? 'room' : 'home')}
+        >
           <span className="gf-brand-icon">
             <Compass size={19} />
           </span>
           <span>GenFinder</span>
           <span className="gf-brand-badge">3D</span>
-        </a>
+        </button>
 
-        <nav className="gf-nav-links" aria-label="Route navigation">
-          {navItems.map((item) => {
-            const disabled = item.requiresJourney && !hasJourney;
-            return (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(e) => {
-                  if (disabled) {
-                    e.preventDefault();
-                    onNavigate('home');
-                  } else {
-                    handleNavClick(e, item);
-                  }
-                }}
-                className={`gf-nav-link ${activeSection === item.id ? 'is-active' : ''} ${
-                  disabled ? 'is-muted' : ''
-                }`}
-                title={disabled ? 'Enter your birth date to unlock the full route' : item.label}
+        {isGuest ? (
+          <nav className="gf-nav-links" aria-label="Guest navigation">
+            <span className="gf-guest-pill">
+              <Sparkles size={13} />
+              Celebrating {hostName || 'a Friend'}
+            </span>
+            <button
+              type="button"
+              className="gf-nav-cta-btn"
+              onClick={() => handleSelect('home')}
+            >
+              Create Your Own Universe
+            </button>
+          </nav>
+        ) : (
+          <>
+            <nav className="gf-nav-links" aria-label="Main navigation">
+              {HOST_NAV_ITEMS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleSelect(item.id)}
+                  className={`gf-nav-link gf-nav-btn ${activeView === item.id ? 'is-active' : ''}`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </nav>
+
+            <div className="gf-nav-right">
+              <span
+                className={`gf-sync-badge ${syncMode === 'live-backend' ? 'is-live' : 'is-demo'}`}
+                title={
+                  syncMode === 'live-backend'
+                    ? 'Connected to real-time Socket.IO room server'
+                    : 'Running in browser local/demo persistence mode'
+                }
               >
-                {item.label}
-              </a>
-            );
-          })}
-        </nav>
+                <span className="gf-sync-dot" />
+                {syncMode === 'live-backend' ? 'Live Sync' : 'Local Demo'}
+              </span>
+
+              <button
+                type="button"
+                className="gf-mobile-menu-btn"
+                aria-label="Toggle navigation menu"
+                aria-expanded={mobileOpen}
+                onClick={() => setMobileOpen((prev) => !prev)}
+              >
+                {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+              </button>
+            </div>
+          </>
+        )}
       </div>
+
+      {!isGuest && mobileOpen && (
+        <div className="gf-mobile-drawer">
+          {HOST_NAV_ITEMS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => handleSelect(item.id)}
+              className={`gf-mobile-nav-item ${activeView === item.id ? 'is-active' : ''}`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      )}
     </header>
   );
 }
