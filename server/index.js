@@ -16,13 +16,17 @@ const io = new Server(server, {
   cors: { origin: ALLOWED_ORIGIN, methods: ['GET', 'POST', 'PATCH'] },
 });
 
-// Track basic IP wish rate limiting in memory
 const wishRateMap = new Map();
-// Track active socket guests per room
-const roomPresence = new Map();
+// Map<roomId, Map<socketId, { socketId, name, x, y, z, rotY, animation }>>
+const roomPlayers = new Map();
+
+function getPlayersList(roomId) {
+  const map = roomPlayers.get(roomId);
+  return map ? Array.from(map.values()) : [];
+}
 
 function getOnlineCount(roomId) {
-  return roomPresence.get(roomId)?.size || 0;
+  return roomPlayers.get(roomId)?.size || 0;
 }
 
 app.get('/api/health', (_req, res) => {
@@ -157,13 +161,40 @@ io.on('connection', (socket) => {
     if (!roomId) return;
     socket.join(roomId);
     socket.data.roomId = roomId;
-    socket.data.guestName = sanitizeString(guestName, 40) || 'Guest';
 
-    if (!roomPresence.has(roomId)) {
-      roomPresence.set(roomId, new Set());
+    if (!roomPlayers.has(roomId)) {
+      roomPlayers.set(roomId, new Map());
     }
-    roomPresence.get(roomId).add(socket.id);
+
+    const playerState = {
+      socketId: socket.id,
+      name: sanitizeString(guestName, 40) || 'Guest',
+      x: 0,
+      y: 0,
+      z: 5.5,
+      rotY: Math.PI,
+      animation: 'Idle',
+    };
+    roomPlayers.get(roomId).set(socket.id, playerState);
+
+    const others = getPlayersList(roomId).filter((p) => p.socketId !== socket.id);
+    socket.emit('room-players', others);
+    socket.to(roomId).emit('player-joined', playerState);
     io.to(roomId).emit('presence-updated', { onlineCount: getOnlineCount(roomId) });
+  });
+
+  socket.on('player-move', ({ roomId, x, y, z, rotY, animation }) => {
+    if (!roomId || !roomPlayers.has(roomId)) return;
+    const player = roomPlayers.get(roomId).get(socket.id);
+    if (!player) return;
+
+    player.x = Math.max(-14, Math.min(14, Number(x) || 0));
+    player.y = Math.max(0, Math.min(4, Number(y) || 0));
+    player.z = Math.max(-11, Math.min(11, Number(z) || 0));
+    player.rotY = Number(rotY) || 0;
+    player.animation = sanitizeString(animation || 'Idle', 20);
+
+    socket.to(roomId).emit('player-moved', player);
   });
 
   socket.on('trigger-celebrate', ({ roomId, actorName }) => {
@@ -173,10 +204,19 @@ io.on('connection', (socket) => {
     });
   });
 
+  socket.on('cake-action', ({ roomId, candlesLit, cutActive }) => {
+    if (!roomId) return;
+    socket.to(roomId).emit('cake-action-synced', {
+      candlesLit: Boolean(candlesLit),
+      cutActive: Boolean(cutActive),
+    });
+  });
+
   socket.on('disconnect', () => {
     const roomId = socket.data?.roomId;
-    if (roomId && roomPresence.has(roomId)) {
-      roomPresence.get(roomId).delete(socket.id);
+    if (roomId && roomPlayers.has(roomId)) {
+      roomPlayers.get(roomId).delete(socket.id);
+      socket.to(roomId).emit('player-left', { socketId: socket.id });
       io.to(roomId).emit('presence-updated', { onlineCount: getOnlineCount(roomId) });
     }
   });

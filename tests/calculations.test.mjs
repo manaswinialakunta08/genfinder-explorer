@@ -13,6 +13,10 @@ import {
   buildRouteCheckpoints,
   calculateTimeStatistics,
 } from '../src/utils/timeStatistics.js';
+import {
+  findNearestInteractable,
+  resolvePlayerCollision,
+} from '../src/components/hall/hallLayout.js';
 
 const refNow = new Date(2026, 11, 5, 13, 0, 0, 0); // 2026-12-05 13:00:00 local
 
@@ -166,5 +170,13 @@ assert.equal(route2005.youAreHereT >= 0.42 && route2005.youAreHereT <= 0.56, tru
 const route1945 = buildRouteCheckpoints(dob1945.birthDate, refNow);
 assert.equal(route1945.checkpoints[4].status, 'current');
 assert.equal(route1945.checkpoints[4].isFutureMilestone, false);
+
+// 12. 3D Birthday Hall collision & interactables
+const [cx, cz] = resolvePlayerCollision(0, -2.5, 0.45); // Center of cake stage
+assert.equal(Math.hypot(cx - 0, cz - -2.5) >= 2.75, true);
+const [wx, wz] = resolvePlayerCollision(50, -50, 0.45); // Outside walls
+assert.equal(wx <= 13.6 && wz >= -10.4, true);
+assert.equal(findNearestInteractable(0, 0.2)?.id, 'cake');
+assert.equal(findNearestInteractable(0, 3.4)?.id, 'dance-floor');
 
 console.log('ALL GENFINDER 3D CALCULATION TESTS PASSED');

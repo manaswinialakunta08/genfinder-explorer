@@ -1,35 +1,28 @@
-# GenFinder 3D — Personalized 3D Birthday Celebration & Life Journey Platform
+# GenFinder 3D — Virtual Birthday Celebration Hall & Life Journey Platform
 
-**GenFinder 3D** is an interactive 3D web platform built with **React**, **Vite**, **Three.js**, **React Three Fiber**, **Drei**, and an optional **Node.js + Express + Socket.IO** backend. Users can discover their exact calendar age and generation, travel along a cosmic 3D life journey road, choose from six interactive 3D birthday universes, customize their personal 3D birthday cake room, invite friends via unique links, collect birthday wishes on a floating wish wall, and celebrate together.
+**GenFinder 3D** combines a calendar-accurate age & generation explorer, an interactive 3D Life Journey cosmic road, and a game-like **3D Virtual Birthday Celebration Hall** built with **React**, **Vite**, **Three.js**, **React Three Fiber**, **Drei**, and an optional **Node.js + Express + Socket.IO** multiplayer server.
 
-> **Privacy & Honesty:** Age and life-journey calculations run 100% locally in the browser. When the optional Express + Socket.IO backend (`npm run server` + `VITE_API_URL`) is not running, the room, wish wall, and invite features operate in a clearly labeled **Local Demo Mode** using `localStorage` and `BroadcastChannel`.
+> **Honest Multiplayer & Demo Mode:** When connected to the included Express + Socket.IO backend (`npm run server` + `VITE_API_URL`), real guests joining the same `/birthday/<room-id>` URL see live synchronized player movement, cake interactions, celebrations, and wishes. Without the backend running, the room operates in a clearly labeled **Demo Mode (AI Companions)** with browser `localStorage` persistence.
 
 ---
 
-## Core Platform Capabilities
+## What's Inside
 
-1. **Landing Page & Interactive Hero Preview**
-   - Hero headline (*"Your Birthday. Your Universe. Your Celebration."*) with live 3D universe previews, **Get Started**, **Explore Your Age**, and **Create Birthday Room** actions, theme previews, and a 3-step overview.
-2. **Birthday Details & User Setup (`UserSetupPage.jsx`)**
-   - Collects **Name**, **Date of Birth** (Birth Year from `1900`, Month, Date with leap-year and future-date validation), **Optional Profile Picture** (local `FileReader` preview), and **Preferred Birthday Theme** (open to everyone with no gender assumptions).
-3. **Six Interactive 3D Birthday Universes (`BirthdayUniverseScene3D.jsx` & `themes.js`)**
-   - **Superhero Universe** — Twilight skyline, red & blue lighting, and original web-inspired geometric arches.
-   - **Dream Garden** — Pastel flower gardens, animated fluttering 3D butterflies, and glowing fairy lights.
-   - **Fantasy Kingdom** — Enchanted 3D castle spires, floating islands, and orbiting golden stars.
-   - **Galaxy World** — Ringed planets, stars, cosmic nebulae, and space-themed celebration lighting.
-   - **Luxury Celebration** — Black and champagne-gold gala stage with metallic pillars and warm spotlights.
-   - **Pastel Paradise** — Soft pastel sky island with floating 3D balloon clusters and cozy arches.
-4. **Personal 3D Birthday Room & Cake Celebration (`BirthdayRoomPage.jsx`, `CustomizableCake3D.jsx`)**
-   - Personalized welcome banner (`"Happy Birthday, {Name}! Welcome to your universe."`).
-   - Host-only room customizer: **Cake Design** (`Classic 3-Tier`, `Royal Crown Tier`, `Cosmic Orbit Ring`, `Modern Sculpted`), **Frosting Color**, **Ribbon Color**, **Decoration Color**, **Number of Candles (`1–12`)**, **Birthday Message**, and **Background Universe**.
-   - Interactive celebration controls: **Celebrate Now** (lights candles + triggers 3D confetti explosion), **Blow Out / Light Candles**, **Cut Cake** (animated slice), **Birthday Music** (Web Audio API chime synthesizer), and **Auto Spin**.
-5. **Invite Links, Guest Access & Wish Wall (`InviteFriendsPanel.jsx`, `BirthdayWishWall.jsx`)**
-   - Unique shareable URLs (`/birthday/<room-id>`), copy-link button, WhatsApp share link, and Web Share API support.
-   - Guest view hides all host customization controls and allows friends/family to submit wishes without registration (with validation, duplicate filtering, and spam rate-limiting).
-6. **Preserved Age Explorer, Generation Portal & 3D Life Journey**
-   - Calendar-accurate age (`Years`, `Months`, `Days`), live elapsed time (`Months`, `Days`, `Hours`, `Minutes`, `Seconds` estimated from midnight), `HAPPY BIRTHDAY!` celebration state, and Feb 29 -> Feb 28 handling.
-   - Generation classification covering **Silent Generation** (`1945` and earlier, preserving the `1945` boundary), **Baby Boomers** (`1946–1964`), **Generation X** (`1965–1980`), **Millennials** (`1981–1996`), **Generation Z** (`1997–2012`), **Generation Alpha** (`2013–2024`), and **Generation Beta** (`2025+`).
-   - Winding 3D cosmic road (`JourneyWorld3D.jsx`) with 5 illustrative checkpoints, **`YOU ARE HERE`** beacon, Generation Portal, and Final Birthday Destination.
+1. **Game-Like 3D Virtual Birthday Celebration Hall (`src/components/hall/`)**
+   - **Full Indoor 3D Architecture (`HallArchitecture.jsx`):** Spacious `30m × 24m` hall with coffered ceiling, 3 rotating chandeliers, glowing perimeter trim, dynamic `HAPPY BIRTHDAY, {HOST}!` banner (`CanvasTexture`), central illuminated cake stage, animated color-pulsing dance floor, 4 banquet tables with 16 chairs & gift centerpieces, interactive wall Wish Board, corner balloon bouquets, and ambient particles.
+   - **Six Distinct 3D Theme Hall Worlds:** Switching themes transforms the actual 3D hall architecture, backdrop, props, and lighting (`Superhero Universe`, `Dream Garden`, `Fantasy Kingdom`, `Galaxy World`, `Luxury Celebration`, `Pastel Paradise`).
+   - **Rigged GLB Human Characters (`RiggedAvatar.jsx` & `public/assets/models/celebration-avatar.glb`):** Locally bundled skeletal-rigged 3D human `.glb` model (`6 SkinnedMesh` parts + `15` bone hierarchy) with **7 skeletal `AnimationClip`s** (`Idle`, `Walking`, `Dancing`, `Clapping`, `Cheering`, `Waving`, `Celebrating`) driven by Drei `useAnimations` and `SkeletonUtils.clone`, plus a special crowned & sashed **Birthday Host Avatar** near the cake.
+   - **Third-Person Controller & Collision Detection (`ThirdPersonController.jsx`, `hallLayout.js`, `TouchControlsHUD.jsx`):**
+     - **Desktop:** `W / A / S / D` or Arrow keys to move, `Mouse Drag` to rotate camera, `Scroll` to zoom, `Space` to jump, `E` to interact with the Cake, Dance Floor, Wish Board, or Balloons.
+     - **Mobile / Touch:** On-screen virtual joystick + Jump & Interact buttons.
+     - **Collision Resolution:** Smooth sliding collision against walls, central cake pedestal, and banquet tables.
+
+2. **Interactive Cake Celebrations, Invites & Wish Wall**
+   - **Customizable 3D Cake (`CustomizableCake3D.jsx`, `Candle.jsx`):** Customize cake design, frosting/ribbon/decoration colors, and `1–12` candles, light or blow out candles, cut an animated slice, trigger **Celebrate Now** 3D confetti explosions, and toggle synthesized birthday music (`birthdayAudio.js`).
+   - **Invite System & Guest Access (`InviteFriendsPanel.jsx`, `BirthdayWishWall.jsx`):** Shareable `/birthday/<room-id>` links, WhatsApp & Web Share support, Guest name modal without registration, host-only customizer protection (`x-host-token` + `403` enforcement), and spam-protected floating Birthday Wish Wall.
+
+3. **Preserved Age Explorer, Generation Portal & 3D Life Journey**
+   - Calendar-anchored exact age (`Years`, `Months`, `Days`), live second-by-second elapsed time, `HAPPY BIRTHDAY!` celebration mode, Feb 29 -> Feb 28 handling, generation classifications (`Silent Generation` 1945 & earlier through `Generation Beta` 2025+), and the curved 3D cosmic road (`JourneyWorld3D.jsx`).
 
 ---
 
@@ -37,54 +30,47 @@
 
 ```text
 GenFinder/
-├── index.html
-├── package.json
-├── vite.config.js
+├── public/
+│   └── assets/
+│       ├── favicon.svg
+│       └── models/
+│           └── celebration-avatar.glb    # Rigged 3D human GLB with 7 animation clips
+├── scripts/
+│   └── generate-avatar-glb.mjs           # Generator for celebration-avatar.glb
 ├── server/
-│   ├── index.js                      # Express REST API + Socket.IO real-time room server
-│   └── store.js                      # JSON room persistence, sanitization & public projection
+│   ├── index.js                          # Express REST + Socket.IO multiplayer server
+│   └── store.js                          # JSON persistence & sanitization
 ├── src/
-│   ├── App.jsx                       # Client-side routing, state & guest access controller
-│   ├── main.jsx
-│   ├── data/
-│   │   └── themes.js                 # 6 Birthday Universe configs & cake presets
-│   ├── services/
-│   │   └── roomService.js            # API/Socket.IO client with Local Demo fallback
+│   ├── App.jsx                           # Multi-view routing & state controller
+│   ├── data/themes.js                    # 6 theme configs & cake presets
+│   ├── services/roomService.js           # REST + Socket.IO client with Local Demo fallback
 │   ├── components/
-│   │   ├── AgeStatistics.jsx
-│   │   ├── AnimatedNumber.jsx
-│   │   ├── BirthdayCountdown.jsx
-│   │   ├── BirthdayForm.jsx
-│   │   ├── BirthdayRoomPage.jsx
-│   │   ├── BirthdayScene3D.jsx
+│   │   ├── hall/
+│   │   │   ├── BirthdayHallScene3D.jsx   # Full 3D Virtual Hall Canvas & avatars
+│   │   │   ├── HallArchitecture.jsx      # 3D indoor hall, chandeliers, tables, dance floor
+│   │   │   ├── RiggedAvatar.jsx          # GLTF/SkeletonUtils avatar & animation mixer
+│   │   │   ├── ThirdPersonController.jsx # WASD/mouse/zoom/jump/interact & collisions
+│   │   │   ├── TouchControlsHUD.jsx      # Mobile joystick & touch buttons
+│   │   │   └── hallLayout.js             # Obstacles, collision math & interactables
+│   │   ├── themes/BirthdayUniverseScene3D.jsx
+│   │   ├── BirthdayRoomPage.jsx          # Full-screen hall HUD, drawers & multiplayer sync
+│   │   ├── Candle.jsx                    # Reusable animated 3D candle
+│   │   ├── CustomizableCake3D.jsx        # Customizable cake, slice & 3D confetti
+│   │   ├── CanvasFallbackBoundary.jsx    # WebGL check & runtime ErrorBoundary
+│   │   ├── LandingPage.jsx
+│   │   ├── UserSetupPage.jsx
+│   │   ├── UniverseSelectorPage.jsx
 │   │   ├── BirthdayWishWall.jsx
-│   │   ├── CanvasFallbackBoundary.jsx
-│   │   ├── CustomizableCake3D.jsx
-│   │   ├── FloatingCard3D.jsx
-│   │   ├── Footer.jsx
-│   │   ├── GenerationCard.jsx
-│   │   ├── GenerationScene3D.jsx
-│   │   ├── Hero.jsx
 │   │   ├── InviteFriendsPanel.jsx
 │   │   ├── JourneyWorld3D.jsx
-│   │   ├── LandingPage.jsx
-│   │   ├── Navbar.jsx
 │   │   ├── RouteCheckpoints.jsx
-│   │   ├── UniverseSelectorPage.jsx
-│   │   ├── UserSetupPage.jsx
-│   │   └── themes/
-│   │       └── BirthdayUniverseScene3D.jsx
-│   ├── hooks/
-│   │   └── useSpatialMotion.js
-│   ├── styles/
-│   │   ├── global.css
-│   │   └── responsive.css
-│   └── utils/
-│       ├── ageCalculator.js
-│       ├── birthdayAudio.js
-│       ├── birthdayCountdown.js
-│       ├── generationDetector.js
-│       └── timeStatistics.js
+│   │   ├── AgeStatistics.jsx
+│   │   ├── GenerationCard.jsx
+│   │   ├── BirthdayCountdown.jsx
+│   │   └── Navbar.jsx
+│   ├── hooks/useSpatialMotion.js
+│   ├── styles/{global.css,responsive.css}
+│   └── utils/{ageCalculator.js,birthdayAudio.js,birthdayCountdown.js,generationDetector.js,timeStatistics.js}
 └── tests/
     └── calculations.test.mjs
 ```
@@ -93,22 +79,22 @@ GenFinder/
 
 ## Running Locally
 
-### Frontend Only (Local Demo Mode)
+### Frontend Only (Demo Mode with AI Companions)
 
 ```bash
 npm install
 npm run dev
 ```
 
-### Full-Stack Real-Time Mode (Frontend + Express/Socket.IO Backend)
+### Full Multiplayer Mode (Frontend + Express/Socket.IO Server)
 
-1. Start the backend server (default port `4000`):
+1. Start the multiplayer backend:
 
    ```bash
    npm run server
    ```
 
-2. Start Vite pointing `VITE_API_URL` to the backend:
+2. Start Vite pointing to the backend:
 
    ```bash
    # PowerShell

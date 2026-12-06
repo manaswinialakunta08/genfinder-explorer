@@ -339,7 +339,17 @@ export async function submitBirthdayWish(roomId, { guestName, message }) {
 }
 
 export function connectRoomRealtime(roomId, guestName, handlers = {}) {
-  const { onRoomUpdated, onWishAdded, onCelebrate, onPresence, onModeChange } = handlers;
+  const {
+    onRoomUpdated,
+    onWishAdded,
+    onCelebrate,
+    onPresence,
+    onModeChange,
+    onPlayersSnapshot,
+    onPlayerMoved,
+    onPlayerLeft,
+    onCakeSynced,
+  } = handlers;
 
   if (API_BASE) {
     try {
@@ -362,11 +372,18 @@ export function connectRoomRealtime(roomId, guestName, handlers = {}) {
       socket.on('wish-added', (payload) => onWishAdded?.(payload));
       socket.on('celebrate-triggered', (payload) => onCelebrate?.(payload));
       socket.on('presence-updated', (payload) => onPresence?.(payload));
+      socket.on('room-players', (players) => onPlayersSnapshot?.(players));
+      socket.on('player-joined', (player) => onPlayerMoved?.(player));
+      socket.on('player-moved', (player) => onPlayerMoved?.(player));
+      socket.on('player-left', (payload) => onPlayerLeft?.(payload));
+      socket.on('cake-action-synced', (payload) => onCakeSynced?.(payload));
 
       return {
         mode: 'live-backend',
         triggerCelebrate: (actorName) =>
           socket.emit('trigger-celebrate', { roomId, actorName: sanitizeText(actorName, 40) }),
+        sendMove: (moveState) => socket.emit('player-move', { roomId, ...moveState }),
+        sendCakeAction: (cakeState) => socket.emit('cake-action', { roomId, ...cakeState }),
         disconnect: () => socket.disconnect(),
       };
     } catch {
@@ -391,6 +408,8 @@ export function connectRoomRealtime(roomId, guestName, handlers = {}) {
     triggerCelebrate: (actorName) => {
       channel?.postMessage({ type: 'celebrate-triggered', actorName });
     },
+    sendMove: () => {},
+    sendCakeAction: () => {},
     disconnect: () => {
       channel?.close();
     },

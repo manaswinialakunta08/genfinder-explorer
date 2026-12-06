@@ -619,7 +619,7 @@ export default function App() {
           )}
         </main>
 
-        <Footer />
+        {!(activeView === 'room' && activeRoom && !roomLoadError) && <Footer />}
       </div>
     </>
   );
