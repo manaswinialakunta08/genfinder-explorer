@@ -335,6 +335,10 @@ export default function App() {
     window.setTimeout(() => setShareStatus(''), 3000);
   };
 
+  const handleExternalRoomSync = useCallback((synced) => {
+    setActiveRoom(synced);
+  }, []);
+
   const effectiveGuestView = isGuest || isGuestPreview;
 
   return (
@@ -570,7 +574,7 @@ export default function App() {
                   onExitGuestPreview={() => setIsGuestPreview(false)}
                   onUpdateRoom={handleRoomUpdate}
                   onSubmitWish={handleWishSubmit}
-                  onExternalRoomSync={(synced) => setActiveRoom(synced)}
+                  onExternalRoomSync={handleExternalRoomSync}
                 />
               ) : (
                 <UserSetupPage

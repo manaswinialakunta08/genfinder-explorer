@@ -4,72 +4,7 @@ import { ContactShadows, Float, OrbitControls, Sparkles } from '@react-three/dre
 import { Cake, Flame, RotateCw, Sparkles as SparklesIcon } from 'lucide-react';
 import { useViewportProfile } from '../hooks/useSpatialMotion.js';
 import CanvasFallbackBoundary from './CanvasFallbackBoundary.jsx';
-
-function Candle({ position, bodyColor, stripeColor, lit, index, reducedMotion }) {
-  const flameRef = useRef();
-  const haloRef = useRef();
-
-  useFrame((state) => {
-    if (!lit || reducedMotion) return;
-    const t = state.clock.getElapsedTime();
-    if (flameRef.current && haloRef.current) {
-      const flicker = 1 + Math.sin(t * 10 + index * 1.9) * 0.14 + Math.cos(t * 16 + index) * 0.06;
-      flameRef.current.scale.set(0.96, flicker, 0.96);
-      flameRef.current.rotation.z = Math.sin(t * 5.2 + index) * 0.08;
-      haloRef.current.scale.setScalar(1 + Math.sin(t * 7.5 + index) * 0.18);
-    }
-  });
-
-  return (
-    <group position={position}>
-      {/* Wax cylinder */}
-      <mesh position={[0, 0.23, 0]} castShadow>
-        <cylinderGeometry args={[0.04, 0.044, 0.46, 16]} />
-        <meshStandardMaterial color={bodyColor} roughness={0.28} metalness={0.08} />
-      </mesh>
-      {/* Decorative metallic band */}
-      <mesh position={[0, 0.14, 0]}>
-        <cylinderGeometry args={[0.043, 0.043, 0.06, 16]} />
-        <meshStandardMaterial color={stripeColor} roughness={0.22} metalness={0.45} />
-      </mesh>
-      {/* Base frosting cup */}
-      <mesh position={[0, 0.015, 0]}>
-        <cylinderGeometry args={[0.06, 0.068, 0.035, 14]} />
-        <meshStandardMaterial color="#e0f2fe" roughness={0.3} />
-      </mesh>
-      {/* Wick */}
-      <mesh position={[0, 0.48, 0]}>
-        <cylinderGeometry args={[0.007, 0.007, 0.055, 8]} />
-        <meshStandardMaterial color="#0f172a" />
-      </mesh>
-
-      {lit && (
-        <group position={[0, 0.56, 0]}>
-          {/* Outer amber-orange flame */}
-          <mesh ref={flameRef}>
-            <coneGeometry args={[0.042, 0.145, 14]} />
-            <meshStandardMaterial
-              color="#fbbf24"
-              emissive="#f97316"
-              emissiveIntensity={2.8}
-              roughness={0.18}
-            />
-          </mesh>
-          {/* Bright inner flame core */}
-          <mesh position={[0, -0.02, 0]}>
-            <coneGeometry args={[0.02, 0.08, 12]} />
-            <meshBasicMaterial color="#fef9c3" />
-          </mesh>
-          {/* Soft warm glow halo */}
-          <mesh ref={haloRef} position={[0, -0.01, 0]}>
-            <sphereGeometry args={[0.085, 12, 12]} />
-            <meshBasicMaterial color="#fde68a" transparent opacity={0.34} />
-          </mesh>
-        </group>
-      )}
-    </group>
-  );
-}
+import Candle from './Candle.jsx';
 
 function RealisticBirthdayCake({ candlesLit, isBirthdayToday, reducedMotion }) {
   const entranceRef = useRef();

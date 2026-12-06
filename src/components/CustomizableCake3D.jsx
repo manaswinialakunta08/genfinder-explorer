@@ -1,75 +1,7 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Float } from '@react-three/drei';
-import * as THREE from 'three';
-
-function AnimatedCandle({ position, bodyColor, stripeColor, lit, index, reducedMotion }) {
-  const flameRef = useRef();
-  const haloRef = useRef();
-  const igniteScale = useRef(lit ? 1 : 0);
-
-  useFrame((state, delta) => {
-    const target = lit ? 1 : 0;
-    igniteScale.current += (target - igniteScale.current) * Math.min(1, delta * 9);
-
-    if (flameRef.current && haloRef.current) {
-      if (igniteScale.current < 0.02) {
-        flameRef.current.visible = false;
-        haloRef.current.visible = false;
-        return;
-      }
-      flameRef.current.visible = true;
-      haloRef.current.visible = true;
-
-      const t = state.clock.getElapsedTime();
-      const flicker =
-        reducedMotion || !lit
-          ? 1
-          : 1 + Math.sin(t * 10 + index * 1.9) * 0.14 + Math.cos(t * 15 + index) * 0.06;
-      flameRef.current.scale.set(
-        0.95 * igniteScale.current,
-        flicker * igniteScale.current,
-        0.95 * igniteScale.current
-      );
-      flameRef.current.rotation.z = reducedMotion ? 0 : Math.sin(t * 5.2 + index) * 0.08;
-      haloRef.current.scale.setScalar(
-        igniteScale.current * (reducedMotion ? 1 : 1 + Math.sin(t * 7.5 + index) * 0.16)
-      );
-    }
-  });
-
-  return (
-    <group position={position}>
-      <mesh position={[0, 0.21, 0]} castShadow>
-        <cylinderGeometry args={[0.036, 0.04, 0.42, 14]} />
-        <meshStandardMaterial color={bodyColor} roughness={0.3} metalness={0.08} />
-      </mesh>
-      <mesh position={[0, 0.13, 0]}>
-        <cylinderGeometry args={[0.039, 0.039, 0.055, 14]} />
-        <meshStandardMaterial color={stripeColor} roughness={0.22} metalness={0.4} />
-      </mesh>
-      <mesh position={[0, 0.44, 0]}>
-        <cylinderGeometry args={[0.006, 0.006, 0.05, 8]} />
-        <meshStandardMaterial color="#0f172a" />
-      </mesh>
-      <group position={[0, 0.52, 0]}>
-        <mesh ref={flameRef}>
-          <coneGeometry args={[0.038, 0.135, 12]} />
-          <meshStandardMaterial
-            color="#fbbf24"
-            emissive="#f97316"
-            emissiveIntensity={2.8}
-            roughness={0.18}
-          />
-        </mesh>
-        <mesh ref={haloRef} position={[0, -0.01, 0]}>
-          <sphereGeometry args={[0.075, 10, 10]} />
-          <meshBasicMaterial color="#fde68a" transparent opacity={0.34} />
-        </mesh>
-      </group>
-    </group>
-  );
-}
+import Candle from './Candle.jsx';
 
 export function ConfettiExplosion({ burstKey, colors }) {
   const groupRef = useRef();

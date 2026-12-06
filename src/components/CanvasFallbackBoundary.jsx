@@ -6,7 +6,9 @@ function checkWebGLSupport() {
     const canvas = document.createElement('canvas');
     return Boolean(
       window.WebGLRenderingContext &&
-        (canvas.getContext('webgl2') || canvas.getContext('webgl') || canvas.getContext('experimental-webgl'))
+        (canvas.getContext('webgl2') ||
+          canvas.getContext('webgl') ||
+          canvas.getContext('experimental-webgl'))
     );
   } catch {
     return false;
@@ -16,16 +18,39 @@ function checkWebGLSupport() {
 class ThreeErrorBoundary extends Component {
   constructor(props) {
     super(props);
-    this.state = { hasError: false };
+    this.state = { hasError: false, errorMessage: '' };
   }
 
-  static getDerivedStateFromError() {
-    return { hasError: true };
+  static getDerivedStateFromError(error) {
+    return {
+      hasError: true,
+      errorMessage: error?.message || 'Unexpected 3D scene rendering error.',
+    };
+  }
+
+  componentDidCatch(error, info) {
+    console.error('GenFinder 3D scene error:', error, info);
   }
 
   render() {
     if (this.state.hasError) {
-      return this.props.fallback;
+      return (
+        <div className="gf-canvas-fallback" role="alert">
+          <div style={{ fontWeight: 700, fontSize: '1rem', color: '#fecaca', marginBottom: '0.35rem' }}>
+            3D Scene Error
+          </div>
+          <p style={{ color: '#cbd5e1', fontSize: '0.86rem', maxWidth: 340, margin: '0 0 0.75rem' }}>
+            {this.state.errorMessage}
+          </p>
+          <button
+            type="button"
+            className="gf-secondary-btn"
+            onClick={() => this.setState({ hasError: false, errorMessage: '' })}
+          >
+            Retry 3D Scene
+          </button>
+        </div>
+      );
     }
     return this.props.children;
   }
@@ -43,12 +68,13 @@ export function SceneLoadingFallback({ label = 'Loading interactive 3D scene...'
 export default function CanvasFallbackBoundary({ children, fallback, loadingLabel }) {
   const webglAvailable = useMemo(() => checkWebGLSupport(), []);
 
+  // Only show the WebGL-unavailable fallback when WebGL genuinely cannot initialize
   if (!webglAvailable) {
     return fallback;
   }
 
   return (
-    <ThreeErrorBoundary fallback={fallback}>
+    <ThreeErrorBoundary>
       <Suspense fallback={<SceneLoadingFallback label={loadingLabel} />}>{children}</Suspense>
     </ThreeErrorBoundary>
   );
